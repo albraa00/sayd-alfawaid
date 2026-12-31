@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صيد الفوائد</title>
+<meta name="claude:search" content="مكتبة شخصية عربية تجمع فوائد القراءة والشعر في مكان واحد. فيها غلاف أزرق بحرف كبير، وصفحات بيج هادئة، وأقسام للعلوم، ورفوف للكتب والدواوين، وبحث بالنص وبالمعنى، وخيوط تجمع النصوص المتقاربة، وورد يومي للمراجعة، ومفضلة، وبطاقات مشاركة مصورة. Light Arabic commonplace book, quotes and poetry library with search by meaning.">
+<meta name="theme-color" content="#ebe3d1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="صيد الفوائد">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="cover" aria-label="الغلاف">
+  <span class="big" aria-hidden="true">ص</span><span class="frame"></span>
+  <div class="cv"><h1>صيد الفوائد</h1><p>فوائد القراءة ومختارات الشعر</p><p>جمعها البراء أبو الرب</p><button id="enter" class="btn">افتح الكتاب</button></div>
+</div>
+<header id="top">
+  <button id="back" hidden aria-label="رجوع إلى الصفحة السابقة"><i data-i="back"></i>رجوع</button>
+  <a class="brand" href="#home"><span class="logo" aria-hidden="true">ص</span>صيد الفوائد</a>
+  <button class="ib" id="look" aria-label="المظهر وحجم الخط" data-i="look"></button>
+</header>
+<main id="app" tabindex="-1"><p class="wait">تُفتح الخزانة…</p></main>
+<button id="fab" data-i="plus" aria-label="قيّد فائدة أو بيتًا"></button>
+<nav id="bar" aria-label="الأقسام الرئيسية">
+  <a href="#home" data-t="home"><i data-i="home"></i>الرئيسية</a>
+  <a href="#fawaid" data-t="fawaid"><i data-i="book"></i>الفوائد</a>
+  <a href="#poetry" data-t="poetry"><i data-i="feather"></i>الشعر</a>
+  <a href="#search" data-t="search"><i data-i="search"></i>البحث</a>
+  <a href="#more" data-t="more"><i data-i="more"></i>المزيد</a>
+</nav>
+<div id="sheet" hidden></div>
+<div id="reader" hidden></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
