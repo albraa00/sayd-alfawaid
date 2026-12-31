@@ -224,3 +224,7 @@ mark{background:#ead08f}
 @media(max-width:420px){#top:has(#back:not([hidden])) .logo{display:none}#top .brand{white-space:nowrap}}
 
 .pv{border:1px solid var(--line);padding:1px 9px;font-size:14px;color:var(--dim);margin-inline-end:10px}
+
+/* الشعار: الاسم بخط العناوين ونقاطه معيّنات ذهبية */
+.wm{display:block;height:auto}.wg{fill:var(--b2)}#cover .wg{fill:var(--cg)}
+.brand .wm{width:112px;color:var(--hd)}.hero h1 .wm{width:min(100%,330px);margin-bottom:12px}.cv h1 .wm{width:min(100%,400px);margin-bottom:10px}
