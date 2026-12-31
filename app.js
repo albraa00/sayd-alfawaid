@@ -51,6 +51,7 @@ function streak(){let n=0,d=new Date();const k=()=>d.getFullYear()+'-'+String(d.
 /* ───────── عرض النصوص ───────── */
 function verses(t){const L=t.split('\n').map(s=>s.trim()).filter(Boolean),out=[];
  if(L.filter(l=>/ [*#] /.test(l)).length>L.length/2)return L.map(l=>l.split(/ [*#] /).map(s=>s.trim()));
+ const BL=t.split(/\n\s*\n/).map(b=>b.split('\n').map(s=>s.trim()).filter(Boolean)).filter(b=>b.length),intro=b=>b.length%2&&(/:$/.test(b[0])||b===BL[0]&&b.length===1);if(BL.length>1&&BL.some(intro)&&BL.every(b=>b.length%2===0||intro(b))){for(const b of BL){const q=[...b];if(intro(b))out.push([q.shift()]);while(q.length)out.push([q.shift(),q.shift()])}return out}
  const even=L.length%2===0;for(let i=0;i<L.length;i+=even?2:1)out.push(even?[L[i],L[i+1]]:[L[i]]);return out}
 function hi(s,q){if(!q||!q.length)return E(s);const ch=[...s],map=[];let n='';ch.forEach((c,i)=>{for(const k of nc(c)){n+=k;map.push(i)}});const on=new Set();
  for(const w of q){let p=0;while(w&&(p=n.indexOf(w,p))>=0){for(let i=map[p];i<=map[p+w.length-1];i++)on.add(i);p+=w.length}}
