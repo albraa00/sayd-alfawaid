@@ -40,12 +40,10 @@ const newest=a=>[...a].sort((x,y)=>(y.d||'').localeCompare(x.d||'')||y.id.locale
 async function put(path,data){const[c,id]=path.split('/');if(!db){if(c==='items'&&!window.claude){const m=LS.g('mineItems',{});m[id]=data===null?{del:true}:data;LS.s('mineItems',m)}toast('حُفظ على هذا الجهاز فقط');return true}
  try{data===null?await db.doc(path).delete():await db.doc(path).set(data);return true}catch(e){toast('تعذّر الحفظ في السحابة. حاول مرة أخرى');return false}}
 const saveLocal=()=>{LS.s('fav',[...fav]);LS.s('again',again);LS.s('days',days);LS.s('over',over);LS.s('threads',threads)};
-/* ───────── الورد اليومي: فائدتان ونصّان، يتبدّلان كل يوم ───────── */
-let fwi=[];
-function wirdToday(){const d=Math.max(0,Math.round((new Date(today()+'T12:00')-new Date('2026-12-31T12:00'))/864e5)),out=[];
- const ok=x=>x&&x.k==='f'&&!(x.g||[]).includes('تحتاج إكمال')&&x.t!==x.h,f=[...fwi.map(get),...F().filter(x=>!fwi.includes(x.id)).sort((a,b)=>a.id.localeCompare(b.id))].filter(ok),due=Object.entries(again).filter(([,t])=>t<=today()).map(([i])=>get(i)).filter(Boolean).slice(0,2);
- for(let i=0;i<Math.min(2,f.length);i++)out.push(f[(2*d+i)%f.length]);
- for(let i=0;i<2&&wird.length;i++){const x=get(wird[(2*d+i)%wird.length]);if(x)out.push(x)}
+/* ───────── الورد اليومي: أربع فوائد، وثلاثة فصيحة ونبطي. الترتيب نفسه في جدول الإشعارات (wgen.py) ───────── */
+function wirdToday(){const d=Math.round((new Date(today()+'T12:00')-new Date('2027-01-02T12:00'))/864e5),W=wird.f?wird:{f:[],p:[],n:[]},out=[],pick=(l,n,s)=>{for(let i=0;i<n&&l.length;i++){const x=get(l[(((n*d+s+i)%l.length)+l.length)%l.length]);if(x)out.push(x)}};
+ const due=Object.entries(again).filter(([,t])=>t<=today()).map(([i])=>get(i)).filter(Boolean).slice(0,2);
+ pick(W.f,4,4);pick(W.p,3,4);pick(W.n,1,0);
  return[...new Set([...out,...due])]}
 const doneToday=()=>days[today()]||[];
 function streak(){let n=0,d=new Date();const k=()=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!days[k()]?.length)d.setDate(d.getDate()-1);while(days[k()]?.length){n++;d.setDate(d.getDate()-1)}return n}
@@ -147,7 +145,7 @@ search(){const s=S,sel=`<select id="sk" aria-label="النطاق"><option value=
  return page('البحث')+findBox()+`<div class="find">${I('search')}<input id="q" type="search" value="${E(s.q)}" placeholder="${{w:'كلمة أو أكثر',x:'العبارة كما هي',t:'مثال: الصبر',a:'مثال: المتنبي',q:'حرف الروي، مثال: م'}[s.m]}" aria-label="نص البحث" autocomplete="off"></div>
  <div class="chips" role="group" aria-label="نوع البحث">${[['w','كلمات'],['x','عبارة مطابقة'],['t','باب أو موضوع'],['a','قائل أو كتاب'],['q','قافية']].map(([k,n])=>`<button data-m="${k}" class="${s.m===k?'on':''}">${n}</button>`).join('')}</div>
  <details ${s.k||s.c||s.l||s.y?'open':''}><summary>${I('set',20)}تصفية النتائج</summary><div class="fl">${sel}<select id="sc" aria-label="الباب"><option value="">كل الأبواب</option>${(s.k==='b'?[]:FS).concat(s.k==='f'?[]:BS).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select><select id="sl" aria-label="الطول"><option value="">كل الأطوال</option><option value="1">بيت أو سطران</option><option value="2">متوسط</option><option value="3">طويل</option></select><select id="sy" aria-label="سنة الإضافة"><option value="">كل السنوات</option>${[...new Set(items.map(x=>(x.d||'').slice(0,4)).filter(Boolean))].sort().reverse().map(y=>`<option value="${y}">سنة ${N(y)}</option>`).join('')}</select></div></details><div id="res"></div>`},
-notify(){return page('إشعارات الورد','فائدتان وبيتان كل يوم ٥:٣٠ مساءً، من الموقع نفسه',['more','المزيد'])+`<br><div class="box"><p>اضغط الزر واسمح بالإشعارات. يصلك إشعار تجربة فورًا، ثم يُنسخ رمز جهازك. الصقه لكلود في محادثة «صيد الفوائد» ليبدأ الإرسال اليومي.</p><button class="btn" id="nb">فعّل الإشعارات</button><p class="src" id="nm" role="status"></p></div>`},
+notify(){return page('إشعارات الورد','أربع فوائد وأربعة أبيات كل يوم ٥:٣٠ مساءً، من الموقع نفسه',['more','المزيد'])+`<br><div class="box"><p>اضغط الزر واسمح بالإشعارات. يصلك إشعار تجربة فورًا، ثم يُنسخ رمز جهازك. الصقه لكلود في محادثة «صيد الفوائد» ليبدأ الإرسال اليومي.</p><button class="btn" id="nb">فعّل الإشعارات</button><p class="src" id="nm" role="status"></p></div>`},
 more(){const n=items.length,app=!window.claude;return page('المزيد')+`<br><div class="lst">${[...(app?[['notify','إشعارات الورد']]:[]),['review','المراجعة'],['prep','تحضيري'],['threads','الخيوط'],['khutab','الخطب'],['durus','الدروس'],['search','البحث'],['murabbi','صناعة المربي'],['qayyim','مشروع ابن القيم'],['ayat','وقفات الآيات'],['books','الرفوف'],['random','بلا ترتيب'],['fav','المفضلة'],['topics','المواضيع'],['poets','الشعراء'],['mine','من شعري'],['stats','إحصاءات'],['latest','آخر ما أُضيف']].map(([h,t])=>`<a href="#${h}"><b>${t}</b></a>`).join('')}</div><div class="row"><button class="btn k" data-g="look">المظهر وحجم الخط</button><button class="btn k" data-g="import">استيراد فوائد</button></div><button class="go" data-g="backup">نسخة احتياطية</button>`},
 stats(){const f=F(),b=B(),bar=(a,W)=>{const m=Math.max(1,...a.map(x=>x[1]));return a.map(([n,c])=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between"><b style="font-weight:600">${E(n)}</b><span>${N(c)}</span></div><div class="ln"><i style="width:${c/m*100}%"></i></div></div>`).join('')};
  return page('إحصاءات',N(items.length)+' نصًّا في الخزانة',['more','المزيد'])+`<h2 class="t">الشعر على الأغراض</h2>${bar(group(b,nameOf))}<h2 class="t">الفوائد على العلوم</h2>${bar(group(f,nameOf))}<h2 class="t">ما أُضيف كل سنة</h2>${bar(group(items,x=>(x.d||'').slice(0,4)).sort((a,b)=>a[0].localeCompare(b[0])).map(([y,c])=>[N(y),c]))}`}
@@ -329,7 +327,7 @@ let pst;addEventListener('scroll',()=>{if(route!=='lesson')return;clearTimeout(p
 { if(LS.g('seen','')===today()||location.hash.length>1)$('#cover').classList.add('off')}
 /* ───────── التشغيل ───────── */
 (async()=>{over=LS.g('over',{});
- try{let fw,ds,qy;[base,wird,fw,ds,qy]=await Promise.all(['poems.json','wird.json','fawaid.json','durus.json','qayyim.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})));fwi=fw.map(x=>x.id);base=base.concat(fw,ds,qy)}catch{app.innerHTML='<p class="wait">تعذّر فتح الديوان. حدّث الصفحة.</p>'}
+ try{let fw,ds,qy;[base,wird,fw,ds,qy]=await Promise.all(['poems.json','wird.json','fawaid.json','durus.json','qayyim.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()})));base=base.concat(fw,ds,qy)}catch{app.innerHTML='<p class="wait">تعذّر فتح الديوان. حدّث الصفحة.</p>'}
  merge();loaded=true;render();
  const busy=()=>!$('#sheet').hidden||!$('#reader').hidden||['q','hq','mq','tq'].includes(document.activeElement?.id)||!!mres?.busy||!!$('#tf .btn:disabled');let pend=false;
  const fresh=()=>{saveLocal();if(busy()){pend=true;return}pend=false;render(true)};setInterval(()=>{if(pend&&!busy())fresh()},1500);
